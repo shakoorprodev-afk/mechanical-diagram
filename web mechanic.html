@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Heavy Duty Truck Mechanical Diagrams</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --bg-dark: #0b0f16;
+      --bg-card: #141a24;
+      --accent: #ffb300;
+      --accent-soft: #ffc94d;
+      --text-main: #f5f7fa;
+      --text-muted: #9aa4b8;
+      --border-soft: #232b3a;
+      --danger: #ff4d4d;
+      --success: #3dd68c;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.55);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1b2435 0, #05070b 55%, #000000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 18px 60px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-text {
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(255, 179, 0, 0.08), rgba(20, 26, 36, 0.95));
+      border: 1px solid rgba(255, 179, 0, 0.25);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-text::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(255, 179, 0, 0.18), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(61, 214, 140, 0.18), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(5, 7, 11, 0.85);
+      border: 1px solid rgba(255, 179, 0, 0.4);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge span.icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+
+    .hero-title {
+      font-size: 32px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title span.highlight {
+      color: var(--accent);
+      text-shadow: 0 0 18px rgba(255, 179, 0, 0.55);
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ffb300, #ff7a00);
+      color: #05070b;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px rgba(255, 122, 0, 0.45);
+    }
+
+    .btn-primary span.icon {
+      font-size: 16px;
+    }
+
+    .btn-secondary {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(154, 164, 184, 0.6);
+      background: rgba(5, 7, 11, 0.85);
+      color: var(--text-main);
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(255, 179, 0, 0.7);
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 0% 0%, #202a3b 0, #05070b 60%);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 18px 20px;
+      overflow: hidden;
+    }
+
+    .hero-visual-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-visual-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-soft);
+    }
+
+    .hero-visual-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px rgba(61, 214, 140, 0.8);
+    }
+
+    .truck-diagram {
+      position: relative;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: linear-gradient(145deg, #05070b, #141a24);
+      padding: 18px 16px 16px;
+      overflow: hidden;
+    }
+
+    .truck-diagram-grid {
+      display: grid;
+      grid-template-columns: 2.2fr 1.8fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .truck-diagram-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .truck-outline {
+      position: relative;
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(154, 164, 184, 0.4);
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .truck-outline svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-label {
+      position: absolute;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      background: rgba(5, 7, 11, 0.9);
+      border: 1px solid rgba(255, 179, 0, 0.6);
+      color: var(--accent-soft);
+      backdrop-filter: blur(4px);
+    }
+
+    .label-engine { top: 24%; left: 18%; }
+    .label-transmission { top: 40%; left: 40%; }
+    .label-axle { bottom: 18%; right: 18%; }
+
+    .diagram-legend {
+      display: grid;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 15, 22, 0.9);
+      border: 1px solid rgba(35, 43, 58, 0.9);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-dot.engine { background: #ffb300; box-shadow: 0 0 10px rgba(255, 179, 0, 0.8); }
+    .legend-dot.transmission { background: #3dd68c; box-shadow: 0 0 10px rgba(61, 214, 140, 0.8); }
+    .legend-dot.axle { background: #4da6ff; box-shadow: 0 0 10px rgba(77, 166, 255, 0.8); }
+
+    .legend-label {
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .legend-text {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent-soft);
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .category-card {
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, #05070b, #141a24);
+      border: 1px solid var(--border-soft);
+      padding: 14px 14px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .category-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 0% 0%, rgba(255, 179, 0, 0.12), transparent 55%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .category-name {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-soft);
+    }
+
+    .category-tag {
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(154, 164, 184, 0.7);
+      color: var(--text-muted);
+      background: rgba(5, 7, 11, 0.9);
+    }
+
+    .category-body {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .category-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .meta-label {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .meta-value {
+      color: var(--accent-soft);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-card {
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, #05070b, #141a24);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .gallery-image {
+      height: 160px;
+      background: radial-gradient(circle at 50% 0%, #202a3b 0, #05070b 60%);
+      border-bottom: 1px solid rgba(35, 43, 58, 0.9);
+      position: relative;
+    }
+
+    .gallery-placeholder {
+      position: absolute;
+      inset: 18px;
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(154, 164, 184, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 11px;
+      text-align: center;
+      padding: 0 12px;
+    }
+
+    .gallery-body {
+      padding: 10px 12px 12px;
+      font-size: 12px;
+    }
+
+    .gallery-title {
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: var(--accent-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .gallery-text {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(35, 43, 58, 0.9);
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer span.brand {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-soft);
+    }
+
+    .footer span.location {
+      color: var(--text-muted);
+    }
+
+    .footer a {
+      color: var(--accent-soft);
+      text-decoration: none;
+      font-size: 11px;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="icon">⚙</span>
+          HEAVY DUTY TRUCK MECHANICAL DIAGRAMS
+        </div>
+
+        <h1 class="hero-title">
+          Precision diagrams for every
+          <span class="highlight">heavy-duty truck</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          A visual workshop for mechanics: engine layouts, transmission paths, axle assemblies, air brake routing, and
+          complete mechanical diagrams for modern heavy-duty trucks.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-primary">
+            <span class="icon">📂</span>
+            Open Diagram Library
+          </button>
+          <button class="btn-secondary">
+            <span class="icon">🔧</span>
+            Request Custom Diagram
+          </button>
+        </div>
+
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <span class="hero-meta-dot"></span>
+            OEM-style views
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-dot" style="background: var(--success); box-shadow: 0 0 10px rgba(61,214,140,0.8);"></span>
+            Workshop-ready formats
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-dot" style="background: var(--danger); box-shadow: 0 0 10px rgba(255,77,77,0.8);"></span>
+            Focus on safety systems
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-visual-header">
+          <div class="hero-visual-title">LIVE CUTAWAY VIEW</div>
+          <div class="hero-visual-status">
+            <span class="status-dot"></span>
+            Diagram mode: Active
+          </div>
+        </div>
+
+        <div class="truck-diagram">
+          <div class="truck-diagram-grid">
+            <div class="truck-outline">
+              <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="40" width="120" height="40" rx="6" fill="#11151f" stroke="#3b4a63" stroke-width="2" />
+                <rect x="140" y="30" width="80" height="50" rx="6" fill="#11151f" stroke="#3b4a63" stroke-width="2" />
+                <rect x="140" y="80" width="80" height="18" rx="4" fill="#05070b" stroke="#3b4a63" stroke-width="2" />
+
+                <circle cx="50" cy="90" r="10" fill="#05070b" stroke="#9aa4b8" stroke-width="3" />
+                <circle cx="90" cy="90" r="10" fill="#05070b" stroke="#9aa4b8" stroke-width="3" />
+                <circle cx="170" cy="96" r="10" fill="#05070b" stroke="#9aa4b8" stroke-width="3" />
+                <circle cx="200" cy="96" r="10" fill="#05070b" stroke="#9aa4b8" stroke-width="3" />
+
+                <rect x="30" y="48" width="40" height="24" rx="4" fill="#ffb300" opacity="0.85" />
+                <rect x="80" y="52" width="30" height="18" rx="4" fill="#3dd68c" opacity="0.85" />
+                <rect x="160" y="82" width="40" height="10" rx="3" fill="#4da6ff" opacity="0.85" />
+              </svg>
+
+              <div class="diagram-label label-engine">ENGINE ASSEMBLY</div>
+              <div class="diagram-label label-transmission">TRANSMISSION & DRIVE SHAFT</div>
+              <div class="diagram-label label-axle">REAR AXLE & SUSPENSION</div>
+            </div>
+
+            <div class="diagram-legend">
+              <div class="legend-item">
+                <span class="legend-dot engine"></span>
+                <div>
+                  <div class="legend-label">ENGINE LAYOUT</div>
+                  <div class="legend-text">
+                    Block, head, turbo, fuel system, cooling circuit, and accessory drives mapped for quick diagnosis and
+                    repair.
+                  </div>
+                </div>
+              </div>
+
+              <div class="legend-item">
+                <span class="legend-dot transmission"></span>
+                <div>
+                  <div class="legend-label">TRANSMISSION PATH</div>
+                  <div class="legend-text">
+                    Gearbox, clutch, PTO, and drive shaft alignment for manual and automatic heavy-duty configurations.
+                  </div>
+                </div>
+              </div>
+
+              <div class="legend-item">
+                <span class="legend-dot axle"></span>
+                <div>
+                  <div class="legend-label">AXLE & SUSPENSION</div>
+                  <div class="legend-text">
+                    Differential, leaf springs, air suspension bags, and brake assemblies for multi-axle trucks.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CATEGORIES -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">SYSTEM CATEGORIES</h2>
+        <p class="section-subtitle">
+          Browse diagrams by system: engine, transmission, axles, air brakes, electrical, and hydraulic circuits.
+        </p>
+      </div>
+
+      <div class="category-grid">
+        <article class="category-card">
+          <div class="category-header">
+            <div class="category-name">ENGINE & FUEL</div>
+            <span class="category-tag">Diesel · Euro 4–6</span>
+          </div>
+          <p class="category-body">
+            Complete engine diagrams: cylinder head, injection system, turbocharger routing, intercooler, and fuel
+            return lines. Ideal for troubleshooting power loss, smoke, and starting issues.
+          </p>
+          <div class="category-meta">
+            <span class="meta-label">Diagrams</span>
+            <span class="meta-value">24 layouts</span>
+          </div>
+        </article>
+
+        <article class="category-card">
+          <div class="category-header">
+            <div class="category-name">TRANSMISSION & CLUTCH</div>
+            <span class="category-tag">Manual · Automatic</span>
+          </div>
+          <p class="category-body">
+            Gearbox internals, clutch actuation, PTO outputs, and drive shaft angles. Includes common failure points and
+            recommended inspection zones.
+          </p>
+          <div class="category-meta">
+            <span class="meta-label">Diagrams</span>
+            <span class="meta-value">18 layouts</span>
+          </div>
+        </article>
+
+        <article class="category-card">
+          <div class="category-header">
+            <div class="category-name">AXLES & SUSPENSION</div>
+            <span class="category-tag">Single · Tandem</span>
+          </div>
+          <p class="category-body">
+            Front and rear axle assemblies, differential views, leaf spring and air suspension diagrams, with torque
+            specs and alignment references.
+          </p>
+          <div class="category-meta">
+            <span class="meta-label">Diagrams</span>
+            <span class="meta-value">21 layouts</span>
+          </div>
+        </article>
+
+        <article class="category-card">
+          <div class="category-header">
+            <div class="category-name">AIR BRAKE SYSTEM</div>
+            <span class="category-tag">Safety critical</span>
+          </div>
+          <p class="category-body">
+            Air tanks, valves, lines, ABS modules, and emergency circuits. Clear routing diagrams for leak detection and
+            brake imbalance diagnosis.
+          </p>
+          <div class="category-meta">
+            <span class="meta-label">Diagrams</span>
+            <span class="meta-value">30 layouts</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">DIAGRAM GALLERY</h2>
+        <p class="section-subtitle">
+          Replace these placeholders with your own PNG/JPEG/PDF diagrams for each truck model and system.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gallery-card">
+          <div class="gallery-image">
+            <div class="gallery-placeholder">
+              ENGINE CUTAWAY – Upload image here (e.g., Volvo FH16, Scania R-series)
+            </div>
+          </div>
+          <div class="gallery-body">
+            <div class="gallery-title">ENGINE CUTAWAY VIEW</div>
+            <p class="gallery-text">
+              High-resolution cross-section showing combustion chambers, injector positions, and coolant passages.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <div class="gallery-image">
+            <div class="gallery-placeholder">
+              TRANSMISSION ROUTING – Upload image here (manual/automatic)
+            </div>
+          </div>
+          <div class="gallery-body">
+            <div class="gallery-title">TRANSMISSION ROUTING</div>
+            <p class="gallery-text">
+              Diagram of gearbox, clutch, PTO, and drive shaft with angle and length references.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <div class="gallery-image">
+            <div class="gallery-placeholder">
+              AIR BRAKE CIRCUIT – Upload image here (multi-axle truck)
+            </div>
+          </div>
+          <div class="gallery-body">
+            <div class="gallery-title">AIR BRAKE CIRCUIT</div>
+            <p class="gallery-text">
+              Full routing of air lines, valves, tanks, and ABS modules for safe brake diagnostics.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <div class="gallery-image">
+            <div class="gallery-placeholder">
+              ELECTRICAL HARNESS – Upload image here (cab + chassis)
+            </div>
+          </div>
+          <div class="gallery-body">
+            <div class="gallery-title">ELECTRICAL HARNESS MAP</div>
+            <p class="gallery-text">
+              Harness layout for lights, sensors, ECU, and dashboard, with connector IDs and fuse references.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- AUTO IMAGE LOADER -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">AUTO DIAGRAM SEARCH</h2>
+        <p class="section-subtitle">
+          Type any truck system or model. The website will automatically load a diagram from the internet (Pixabay API).
+        </p>
+      </div>
+
+      <input
+        type="text"
+        id="search"
+        placeholder="Enter truck system (engine, axle, brake, Volvo, Scania, etc.)"
+        style="padding:10px;width:100%;border-radius:8px;margin-bottom:12px;border:1px solid #232b3a;background:#05070b;color:#f5f7fa;"
+      >
+
+      <button
+        onclick="loadImage()"
+        style="padding:10px 18px;border-radius:8px;background:#ffb300;border:none;font-weight:bold;color:#05070b;cursor:pointer;box-shadow:0 10px 25px rgba(255,122,0,0.45);"
+      >
+        Search Diagram
+      </button>
+
+      <div id="result" style="margin-top:20px;"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span class="brand">MECHANIC DIAGRAM STUDIO</span>
+      <span class="location">Heavy-duty truck workshop · Medina · Saudi Arabia</span>
+      <span>
+        Contact:
+        <a href="mailto:info@mechanic-diagrams.com">info@mechanic-diagrams.com</a>
+      </span>
+    </footer>
+  </div>
+
+  <!-- JAVASCRIPT: AUTO IMAGE LOADER -->
+  <script>
+    function loadImage() {
+      let query = document.getElementById("search").value;
+
+      if (!query) {
+        document.getElementById("result").innerHTML =
+          "<p style='color:#ff4d4d;'>Please type something like 'engine diagram' or 'Volvo truck'.</p>";
+        return;
+      }
+
+      // IMPORTANT: Replace YOUR_API_KEY with your real Pixabay API key
+      let url = `https://pixabay.com/api/?key=YOUR_API_KEY&q=${encodeURIComponent(query + " diagram")}&image_type=photo`;
+
+      document.getElementById("result").innerHTML =
+        "<p style='color:#9aa4b8;'>Searching diagram...</p>";
+
+      fetch(url)
+        .then(res => res.json())
+        .then(data => {
+          if (data.hits && data.hits.length > 0) {
+            let imgUrl = data.hits[0].webformatURL;
+            document.getElementById("result").innerHTML =
+              `<img src="${imgUrl}" style="width:100%;max-width:420px;border-radius:12px;border:1px solid #232b3a;box-shadow:0 10px 28px rgba(0,0,0,0.6);">`;
+          } else {
+            document.getElementById("result").innerHTML =
+              "<p style='color:#ff4d4d;'>No diagram found. Try another word like 'engine', 'axle', or 'air brake'.</p>";
+          }
+        })
+        .catch(err => {
+          console.error(err);
+          document.getElementById("result").innerHTML =
+            "<p style='color:#ff4d4d;'>Error loading diagram. Check internet or API key.</p>";
+        });
+    }
+  </script>
+</body>
+</html>
